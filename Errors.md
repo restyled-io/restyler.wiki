@@ -1,4 +1,6 @@
-## Brittany: Unknown syntactical constructs
+## Brittany
+
+### Unknown syntactical constructs
 
 ```console
 ERROR: encountered unknown syntactical constructs:
@@ -36,7 +38,7 @@ someOtherFunction =
 Note that `disable-next-binding` on works on top-level bindings. Attractive as
 it may be, you can't disable a specific binding within a `where` or `let`.
 
-## Brittany: Restyled keeps removing shebangs
+### Restyled keeps removing shebangs
 
 If you edit a
 ["Stack Script"](https://docs.haskellstack.org/en/stable/GUIDE/#script-interpreter),
@@ -47,7 +49,9 @@ This is an open issue: https://github.com/lspitzner/brittany/issues/192
 
 Unfortunately, you must exclude such files via `.restyled.yaml`.
 
-## HLint: parse error on input ...
+## HLint
+
+### parse error on input ...
 
 If the HLint restyler fails, and a message like the following is visible:
 
@@ -64,7 +68,9 @@ which `apply-refact` can't handle.
 Unfortunately, the only workaround is to [exclude the file from
 Restyler](/docs/configuration-reference#pattern).
 
-## Prettier: Cannot find module '@...'
+## Prettier
+
+### Cannot find module '@...'
 
 This happens when you import a module from a 3rd party package that provides
 some plugin or shared rules or configuration. Such plugins are not installed in
@@ -85,7 +91,7 @@ Restyled also supports [custom Restyler
 images](/docs/using-a-custom-restyler-image), in which you can install whatever
 software you like.
 
-## Prettier: "prettier-with-tailwindcss": executable file not found in $PATH
+### "prettier-with-tailwindcss": executable file not found in $PATH
 
 We recently added a new executable to the `prettier` restyler to support
 tailwindcss users. This mean modifying the manifests such that that command is
@@ -116,7 +122,9 @@ restylers:
   - "*"
 ```
 
-## Config: Did you intend to specify a full Restyler object...
+## Config
+
+### Did you intend to specify a full Restyler object...
 
 **TL;DR**: you may have incorrect indentation.
 
@@ -198,14 +206,16 @@ restylers:
 If you pay careful attention to the syntax highlighting differences in these two
 examples, that can help spot such problems.
 
-## Restyle Error 128
+## Restylers
+
+### Restyle Error 128
 
 This means the configured `command` is not available as an executable on `$PATH`
 within then restyler image.
 
 There are two common reasons for this:
 
-### 1- We've updated the restyler to use a new command not present in older images
+#### 1- We've updated the restyler to use a new command not present in older images
 
 Sometimes we need to create and use new executables as a restyler evolves. We
 will then update the current version of our "manifest" to indicate using that as
@@ -213,7 +223,7 @@ the default `command`. If you're using an older image that lacks that
 executable, you will see this error. The solution is to explicitly configure
 `command` to what it was before, when that image was in use.
 
-### 2- You've configured an invalid command yourself
+#### 2- You've configured an invalid command yourself
 
 If you've configured `command` for this restyler, that is where the issue is. It
 is either misspelled or points to a non-existent, or not-on-`$PATH` executable.
@@ -245,7 +255,9 @@ restylers:
       command: [prettier, --write]
 ```
 
-## `rustfmt may have failed to format`
+## Rustfmt
+
+### `rustfmt may have failed to format`
 
 Restyled can fail with this error:
 
@@ -265,7 +277,7 @@ Once `rustfmt` has been fixed, Restyled can update. For now, unfortunately, you
 have to either edit the code in a way that doesn't cause this bug, or exclude it
 from Restyled via `.restyled.yaml`.
 
-## Rustfmt: expected one of ..., or an operator, found keyword `move`
+### expected one of ..., or an operator, found keyword `move`
 
 The `rustfmt` Restyler is built to run the 2015 "edition"\*, and constructions
 only available in the 2018 edition may cause such syntax errors.
@@ -291,7 +303,9 @@ edition = "2018"
 > invocations of `cargo fmt`, and not direct invocations of `rustfmt` (as the
 > Restyler must do in order to only restyle changed files).
 
-## Scalafmt: `FailedToFormat` "failed to download"
+## Scalafmt
+
+### `FailedToFormat` "failed to download"
 
 ```console
        org.scalafmt.cli.FailedToFormat: /code/.scalafmt.conf
@@ -309,7 +323,9 @@ Override](/docs/configuration#restyler-override). You can see what images
 are available on on [Docker
 Hub](https://hub.docker.com/r/restyled/restyler-scalafmt/tags?page=1&name=v).
 
-## Stylish Haskell: Restyled keeps removing `ViewPatterns`
+## Stylish Haskell
+
+### Restyled keeps removing `ViewPatterns`
 
 See
 [jaspervdj/stylish-haskell#75](https://github.com/jaspervdj/stylish-haskell/issues/75)
