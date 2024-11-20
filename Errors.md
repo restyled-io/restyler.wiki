@@ -171,7 +171,7 @@ being an invalid key for a `Restyler` (it is), when the real problem is that
 The solution is to make sure your indentation is like _Exhibit A_, assuming
 that's what you meant.
 
-## Config: Mapping values are not allowed in this context
+### Mapping values are not allowed in this context
 
 This error basically means you've started to define an Object (key-values) in a
 place where that's not expected or allowed by the Yaml syntax. The most common
