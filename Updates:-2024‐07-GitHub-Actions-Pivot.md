@@ -59,8 +59,8 @@ particularly from paid users.
 | 2024-07-23 | GHA usage available | ✔ |
 | 2024-07-26 | Paid plans no longer available from GitHub marketplace | ✔ |
 | 2024-07-30 | Warning visible on restyled.io | ✔ |
-| 2024-11-01 | Hosted usage emits an error status to PRs | |
-| TBD | Hosted usage stops accepting webhooks | |
+| 2024-11-01 | Hosted usage emits an error status to PRs | ✔ |
+| 2024-11-12 | Hosted usage stops accepting webhooks | ✔ |
 
 ## What do I do?
 
