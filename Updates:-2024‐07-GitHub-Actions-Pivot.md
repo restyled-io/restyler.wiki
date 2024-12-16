@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> **2024-12-16 Update**: we have fully decommissioned the Restyled GitHub
+> App at this time. Only the actions-based usage is supported now.
+
 I've recently shipped a number of changes to
 [`restyled-io/restyler`](https://github.com/restyled-io/restyler) and
 corresponding [`restyled-io/actions`](https://github.com/restyled-io/actions) to
