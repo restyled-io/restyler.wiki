@@ -210,40 +210,6 @@ restylers:
 If you pay careful attention to the syntax highlighting differences in these two
 examples, that can help spot such problems.
 
-## Unable to pull
-
-### manifest unknown
-
-```
- Error response from daemon: manifest for restyled/restyler-fourmolu:v0.17.0.0 not found: manifest unknown: manifest unknown
-2025-01-21 21:53:12 [error    ] Unable to pull: restyled/restyler-fourmolu:v0.17.0.0 (exit 1)
-```
-
-This means the image, `restyled/restyler-fourmolu:v0.17.0.0`, does not exist. This could be do to your configuration specifying a non-existent image or tag, but could also have to do with the default registry. Let's use this `fourmolu` error as an example.
-
-The image was updated to `v0.17.0.0`, which deployed `public.ecr.aws/restyler-fourmolu:v0.17.0.0`, and updated the `dev` manifest to it. The `stable` manifest will be promoted in a few days.
-
-In the meantime, updating a `.restyled.yaml` like so:
-
-```yaml
-restylers:
-  - fourmolu:
-      image:
-        tag: v0.17.0.0
-```
-
-Will not work.
-
-Since the `stable` manifest hadn't seen the update yet, it still used:
-
-```yaml
-image: restyled/restyler-fourmolu:v0.12.0.0
-```
-
-Which means that, when the configuration was resolved, it resulted in `restyled/restyler-fourmolu:v0.17.0.0`, which does not exist.
-
-The solution would either be to specify the whole `image` (using `public.ecr.aws`), or update to `restylers_version: dev`.
-
 ## Restylers
 
 ### Restyle Error 128
