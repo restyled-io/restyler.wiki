@@ -68,6 +68,10 @@ which `apply-refact` can't handle.
 Unfortunately, the only workaround is to [exclude the file from
 Restyler](/docs/configuration-reference#pattern).
 
+### Restyler hlint exited non-zero (255)
+
+This appears to mean `refactor` ran out of memory, this usually occurs with large files. This can be worked around by increasing `docker.restyler.memory` in `.restyled.yaml`. The default is only `128m`.
+
 ## Prettier
 
 ### Cannot find module '@...'
